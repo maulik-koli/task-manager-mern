@@ -28,7 +28,7 @@ const BASE_DIR = path.resolve()
 if(process.env.NODE_ENV === "production"){
     app.use(express.static(path.join(BASE_DIR, "/client/dist")))
 
-    app.get("*", (req, res) => {
+    app.use((req, res) => {
         res.sendFile(path.resolve(BASE_DIR, "client", "dist", "index.html"))
     })
 }
